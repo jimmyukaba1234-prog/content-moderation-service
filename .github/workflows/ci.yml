@@ -87,6 +87,11 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Free runner disk space for the ML image
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          docker system prune -af || true
+          df -h /
       - name: Build API image (slim)
         run: docker build --target api -t content-moderation-api:ci .
       - name: Build worker image WITH the NSFW model deps (torch/transformers/nudenet — Linux)
