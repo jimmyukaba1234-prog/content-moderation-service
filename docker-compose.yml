@@ -1,0 +1,68 @@
+# Local development stack for the Marketplace moderation service: API + worker + MongoDB.
+# Values here are LOCAL-ONLY dev defaults — never reuse them anywhere real.
+#
+# Moderation state lives in dedicated mod_* collections in MongoDB (in production: Marketplace's
+# existing Mongo, with a dedicated least-privilege user scoped to mod_*). Redis is OPTIONAL:
+# the default stack uses the Mongo-backed durable queue (mod_jobs). To use the arq/Redis
+# queue instead, start the `redis` profile, set REDIS_URL on api+worker, and change the
+# worker command to `arq app.jobs.worker.WorkerSettings`.
+#
+# Ollama (the LLM text backend) is NOT a compose service: run it NATIVELY on the host
+# (`ollama serve`, then `ollama pull qwen2.5:1.5b-instruct`). Native Ollama is much faster
+# than a containerised one (esp. on macOS). The api/worker reach it via host.docker.internal.
+#
+# Port 57017 matches TEST_MONGO_URL, so `docker compose up -d mongo` also serves the
+# store/queue tests: then `pytest`. (TEST_REDIS_URL :56379 for the arq tests if you enable redis.)
+services:
+  mongo:
+    image: mongo:7
+    ports: ["57017:27017"]
+    volumes: ["mod_mongodata:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Optional — only needed to use the arq/Redis queue instead of the Mongo-backed one.
+  redis:
+    image: redis:7-alpine
+    ports: ["56379:6379"]
+    profiles: ["redis"]
+
+  api:
+    build:
+      context: .
+      target: api
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      MONGO_DB: marketplace
+      LLM_OLLAMA_URL: http://host.docker.internal:11434
+      OCR_PROVIDER: tesseract
+      MODERATION_HMAC_SECRET: local-dev-secret-change-me   # LOCAL-ONLY
+    # No migration step — the mod_* indexes are ensured at startup (ensure_indexes).
+    command: ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    ports: ["8000:8000"]
+    extra_hosts: ["host.docker.internal:host-gateway"]     # reach native Ollama on Linux
+    depends_on:
+      mongo: { condition: service_healthy }
+
+  worker:
+    build:
+      context: .
+      target: worker
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      MONGO_DB: marketplace
+      LLM_OLLAMA_URL: http://host.docker.internal:11434
+      OCR_PROVIDER: tesseract
+      MODERATION_HMAC_SECRET: local-dev-secret-change-me   # LOCAL-ONLY
+    # Mongo-backed queue worker (default). For the arq/Redis queue, set REDIS_URL and use
+    # command: ["arq", "app.jobs.worker.WorkerSettings"] instead.
+    command: ["python", "-m", "app.jobs.mongo_worker"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on:
+      mongo: { condition: service_healthy }
+
+volumes:
+  mod_mongodata:

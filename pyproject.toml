@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "content-moderation-service"
+version = "0.1.0"
+description = "Standalone Trust & Safety / Content Moderation microservice (Phase 1 — foundation)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+dependencies = [
+    "fastapi>=0.110",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "uvicorn[standard]>=0.29",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    "Pillow>=10",
+    "imagehash>=4.3",
+    "motor>=3.4",
+    "pymongo>=4.6",
+    "arq>=0.26",
+    "redis>=5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    # Pinned so the CI lint gate is deterministic (rule sets can shift between releases).
+    "ruff==0.17.1",
+]
+# Heavy ML image classifiers (NSFW). Optional — the service runs without them; the
+# "falconsai"/"nudenet"/"ml" image providers require this extra.
+ml = [
+    "torch",
+    "transformers",
+    "nudenet",
+    "onnxruntime",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+# Explicit, committed rule selection so local and CI lint identically (CI gates on it).
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "C4", "RUF", "FURB", "BLE"]
+ignore = [
+    "E501",     # line-too-long — intentional long regex/comment lines; not worth churn
+    "RUF001",   # ambiguous unicode (string) — this is a MULTILINGUAL moderation corpus
+    "RUF002",   # ambiguous unicode (docstring) — (Nigerian Pidgin + homoglyph/obfuscation
+    "RUF003",   # ambiguous unicode (comment)  —  detection) that deliberately holds such chars
+    "UP042",    # str-enum — the (str, Enum) pattern is deliberate for stable JSON values
+]
+
+# FastAPI's dependency-injection markers are evaluated as argument defaults by design;
+# they are not mutable-state foot-guns, so they are safe calls in defaults (silences B008).
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.Query",
+    "fastapi.Header",
+    "fastapi.Path",
+    "fastapi.Body",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Test probes/helpers legitimately catch broad exceptions and use asserts.
+"tests/**" = ["BLE001"]

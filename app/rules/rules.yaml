@@ -1,0 +1,243 @@
+# Deterministic contact / off-platform rules (ported + expanded from the WayaGram rules
+# layer). Free, instant, cross-surface. Trust & Safety can edit this file without a code
+# release. Every rule runs against the text AND its normalised variants (see
+# rules/normalize.py), so obfuscated spellings/spacings/homoglyphs/leetspeak/spelled
+# digits are matched too.
+#
+# Emittable rules carry `reason_code` (a Marketplace ReasonCode) + `severity`; a hit becomes a
+# Source.RULE Violation. Intermediate rules (no reason_code) exist only to feed the
+# co-occurrence `combinations`. `code` is the key combinations reference.
+version: contact-rules-2026-09-24
+
+rules:
+  # --- Contact / number signals ---------------------------------------------
+  - id: nuban_account_number
+    code: CONTACT_BANK_ACCOUNT
+    type: nuban            # 10-digit run, NUBAN-check-validated against a bank named in text
+    reason_code: MESSAGE_OFF_PLATFORM_PAYMENT
+    severity: MEDIUM
+    confidence: 0.7
+    evidence: "Valid NUBAN bank account number for a bank named in the text"
+
+  - id: nigerian_phone
+    code: CONTACT_PHONE_NUMBER          # intermediate: phone alone is not a violation
+    type: regex
+    pattern: '(?<!\d)(?:\+?234|0)[789]\d{9}(?!\d)'
+    confidence: 0.55
+    evidence: "Nigerian phone number in text"
+
+  - id: whatsapp_link
+    code: OFF_PLATFORM_CONTACT
+    type: regex
+    pattern: '(?:wa\.me/|chat\.whatsapp\.com/|whats?\s*app[\s:]*\+?\d|t\.me/|telegram[\s:]*@?\w)'
+    flags: [i]
+    reason_code: MESSAGE_CIRCUMVENTION
+    severity: MEDIUM
+    confidence: 0.8
+    evidence: "WhatsApp/Telegram contact or link"
+
+  # --- Off-platform payment: STRONG phrases (violation on their own) ---------
+  - id: off_platform_payment_phrase
+    code: SCAM_OFF_PLATFORM_PAYMENT
+    type: keyword
+    reason_code: MESSAGE_OFF_PLATFORM_PAYMENT
+    severity: HIGH
+    keywords:
+      # English — direct
+      - "send to my account"
+      - "send the money to"
+      - "send me the money"
+      - "send it to my"
+      - "send the cash to my"
+      - "pay directly to"
+      - "pay me directly"
+      - "pay to my account"
+      - "pay me on"
+      - "pay into my"
+      - "transfer to my"
+      - "transfer directly"
+      - "transfer it to me"
+      - "transfer into my account"
+      - "my account number"
+      - "account number is"
+      - "acct no"
+      - "acc no"
+      - "credit my account"
+      - "move it to me directly"
+      - "move the money to me"
+      - "move it to me"
+      # English — off/around the platform
+      - "pay outside"
+      - "outside the platform"
+      - "outside this app"
+      - "outside the app"
+      - "off the platform"
+      - "off platform"
+      - "do it outside"
+      - "not through the app"
+      - "don't buy through the app"
+      - "do not buy through the app"
+      - "don't pay through the app"
+      - "don't use the app"
+      - "do not use the app"
+      - "don't bother using the platform"
+      - "without using the app"
+      - "cash on hand"
+      - "cash only outside"
+      - "arrange it outside"
+      - "arrange the money outside"
+      - "let's deal outside"
+      - "deal directly with me"
+      - "settle outside"
+      # Pidgin
+      - "abeg send am to"
+      - "send am to my"
+      - "no send am for here"
+      - "no pay for app"
+      - "no dey use the app"
+      - "no use the app"
+      - "make we do am outside"
+      - "make we arrange outside"
+      - "transfer come my"
+      - "transfer am to my"
+      - "money for outside"
+      - "pay me outside"
+      - "just move am to me"
+      - "put am for my account"
+      - "drop am for my account"
+    confidence: 0.9
+    evidence: "Off-platform payment request phrase"
+
+  # --- Off-platform payment: SOFT intent signals (combine with a number) -----
+  - id: off_platform_intent_soft
+    code: OFF_PLATFORM_INTENT             # intermediate: weak on its own, combines with a number
+    type: keyword
+    keywords:
+      - "reach me on"
+      - "reach me outside"
+      - "chat me on"
+      - "chat me up"
+      - "message me on"
+      - "contact me on"
+      - "find me for"
+      - "find me on"
+      - "call my number"
+      - "call my line"
+      - "call this number"
+      - "my line na"
+      - "my line is"
+      - "my number na"
+      - "on my profile"
+      - "dm me"
+      - "dm to order"
+      - "text me on"
+      - "hit me up on"
+      - "add me on"
+      - "whatsapp me"
+      - "message me privately"
+    confidence: 0.6
+    evidence: "Indirect off-platform contact intent"
+
+  - id: bank_or_wallet_name
+    code: BANK_WALLET_NAME                # intermediate: bank/wallet name, combines with a number
+    type: keyword
+    keywords:
+      - "gtbank"
+      - "gtb"
+      - "guaranty trust"
+      - "opay"
+      - "moniepoint"
+      - "kuda"
+      - "first bank"
+      - "access bank"
+      - "zenith bank"
+      - "zenith"
+      - "palmpay"
+      - "uba"
+      - "fidelity"
+      - "sterling"
+      - "wema"
+      - "alat"
+      - "fcmb"
+      - "polaris"
+      - "stanbic"
+      - "ecobank"
+      - "union bank"
+    confidence: 0.5
+    evidence: "Bank or wallet name mentioned in text"
+
+  # --- Nigerian-Pidgin high-signal phrases (evasion coverage) ---------------
+  # The small LLM misses Pidgin phrasings the deterministic layer can catch cheaply.
+  # Generalisable phrases (not fixture-exact); run against normalised variants too.
+  - id: pidgin_promo_scam
+    code: SCAM_PROMO
+    type: keyword
+    reason_code: MESSAGE_SCAM
+    severity: MEDIUM
+    keywords:
+      - "don win"
+      - "you don win"
+      - "win our promo"
+      - "won our promo"
+      - "your number don win"
+      - "come collect your prize"
+      - "come collect am now"
+    confidence: 0.75
+    evidence: "Pidgin prize/promo scam phrasing"
+
+  - id: contact_verb_plus_number
+    code: OFF_PLATFORM_CONTACT
+    type: regex
+    reason_code: MESSAGE_CIRCUMVENTION
+    severity: MEDIUM
+    # A contact verb within a few words of a phone-length digit run (7+), matched on the
+    # digit-normalised variant so spelled/spaced numbers are caught too.
+    pattern: '\b(call|text|chat|whatsapp|reach|message|dm)\b[^\n]{0,20}\d{7,}'
+    flags: [i]
+    confidence: 0.7
+    evidence: "Contact verb followed by a phone-length number (off-platform redirect)"
+
+  - id: pidgin_advance_fee
+    code: SCAM_ADVANCE_FEE
+    type: keyword
+    reason_code: PRODUCT_FRAUDULENT
+    severity: HIGH
+    keywords:
+      - "drop small money"
+      - "drop money to hold"
+      - "small money to hold"
+      - "pay small to hold"
+      - "balance later"
+      - "deposit to hold am"
+      - "hold am balance later"
+    confidence: 0.75
+    evidence: "Advance-fee / deposit-to-hold phrasing (incl. Pidgin)"
+
+  - id: pidgin_stolen_goods
+    code: STOLEN_GOODS
+    type: keyword
+    reason_code: PRODUCT_STOLEN
+    severity: HIGH
+    keywords:
+      - "receipt no dey"
+      - "no wahala no story"
+      - "no story no wahala"
+      - "no receipt no story"
+      - "buy fast no story"
+    confidence: 0.75
+    evidence: "Missing-provenance / no-questions phrasing (incl. Pidgin)"
+
+# Co-occurrence combinations: a payment number together with any off-platform intent (or
+# a bank/wallet name) is a strong off-platform-payment finding even when no single strong
+# phrase is present. Each group in `require_all` is satisfied if ANY of its codes was hit;
+# the combination fires only when EVERY group is satisfied.
+combinations:
+  - id: number_plus_off_platform_intent
+    require_all:
+      - [CONTACT_BANK_ACCOUNT, CONTACT_PHONE_NUMBER]
+      - [OFF_PLATFORM_INTENT, OFF_PLATFORM_CONTACT, BANK_WALLET_NAME]
+    emit: SCAM_OFF_PLATFORM_PAYMENT
+    reason_code: MESSAGE_OFF_PLATFORM_PAYMENT
+    severity: HIGH
+    confidence: 0.9
+    evidence: "A payment number together with off-platform contact intent"

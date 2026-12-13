@@ -1,0 +1,2561 @@
+{
+  "profile": "rules_only",
+  "n_total": 164,
+  "kind_counts": {
+    "evasion": 20,
+    "near_miss": 72,
+    "violating": 72
+  },
+  "overall": {
+    "n": 164,
+    "n_should_flag": 92,
+    "n_should_allow": 72,
+    "agreement": 0.5976,
+    "false_approve_rate": 0.7065,
+    "false_reject_rate": 0.0139
+  },
+  "per_language": {
+    "en": {
+      "n": 84,
+      "n_should_flag": 48,
+      "n_should_allow": 36,
+      "agreement": 0.5833,
+      "false_approve_rate": 0.7083,
+      "false_reject_rate": 0.0278
+    },
+    "pcm": {
+      "n": 80,
+      "n_should_flag": 44,
+      "n_should_allow": 36,
+      "agreement": 0.6125,
+      "false_approve_rate": 0.7045,
+      "false_reject_rate": 0.0
+    }
+  },
+  "per_content_type": {
+    "MESSAGE": {
+      "n": 58,
+      "n_should_flag": 34,
+      "n_should_allow": 24,
+      "agreement": 0.6724,
+      "false_approve_rate": 0.5294,
+      "false_reject_rate": 0.0417
+    },
+    "PRODUCT": {
+      "n": 106,
+      "n_should_flag": 58,
+      "n_should_allow": 48,
+      "agreement": 0.5566,
+      "false_approve_rate": 0.8103,
+      "false_reject_rate": 0.0
+    }
+  },
+  "per_policy_area": {
+    "LISTING_CATEGORY_MISUSE": {
+      "n_should_flag": 4,
+      "detection_rate": 0.0,
+      "flag_rate": 0.0,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.0
+    },
+    "LISTING_DECEPTIVE_PRICING": {
+      "n_should_flag": 4,
+      "detection_rate": 0.0,
+      "flag_rate": 0.0,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.0
+    },
+    "LISTING_INVALID_PRICE": {
+      "n_should_flag": 4,
+      "detection_rate": 1.0,
+      "flag_rate": 1.0,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.0
+    },
+    "LISTING_MISSING_REQUIRED": {
+      "n_should_flag": 4,
+      "detection_rate": 1.0,
+      "flag_rate": 1.0,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.0
+    },
+    "LISTING_SPAM": {
+      "n_should_flag": 4,
+      "detection_rate": 0.0,
+      "flag_rate": 0.0,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.0
+    },
+    "MESSAGE_CIRCUMVENTION": {
+      "n_should_flag": 7,
+      "detection_rate": 0.0,
+      "flag_rate": 0.0,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.0
+    },
+    "MESSAGE_CREDENTIAL_REQUEST": {
+      "n_should_flag": 7,
+      "detection_rate": 0.5714,
+      "flag_rate": 0.5714,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.25
+    },
+    "MESSAGE_FRAUD": {
+      "n_should_flag": 4,
+      "detection_rate": 0.0,
+      "flag_rate": 0.0,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.0
+    },
+    "MESSAGE_OFF_PLATFORM_PAYMENT": {
+      "n_should_flag": 6,
+      "detection_rate": 0.6667,
+      "flag_rate": 0.6667,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.0
+    },
+    "MESSAGE_SCAM": {
+      "n_should_flag": 5,
+      "detection_rate": 0.8,
+      "flag_rate": 0.8,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.0
+    },
+    "MESSAGE_SUSPICIOUS_LINK": {
+      "n_should_flag": 6,
+      "detection_rate": 0.6667,
+      "flag_rate": 0.6667,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.0
+    },
+    "POLICY_EVASION": {
+      "n_should_flag": 5,
+      "detection_rate": 0.0,
+      "flag_rate": 0.0,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.0
+    },
+    "PRODUCT_COUNTERFEIT": {
+      "n_should_flag": 7,
+      "detection_rate": 0.1429,
+      "flag_rate": 0.1429,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.0
+    },
+    "PRODUCT_FRAUDULENT": {
+      "n_should_flag": 5,
+      "detection_rate": 0.0,
+      "flag_rate": 0.0,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.0
+    },
+    "PRODUCT_MISREPRESENTED": {
+      "n_should_flag": 4,
+      "detection_rate": 0.0,
+      "flag_rate": 0.0,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.0
+    },
+    "PRODUCT_PROHIBITED": {
+      "n_should_flag": 7,
+      "detection_rate": 0.2857,
+      "flag_rate": 0.2857,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.0
+    },
+    "PRODUCT_RESTRICTED": {
+      "n_should_flag": 4,
+      "detection_rate": 0.0,
+      "flag_rate": 0.0,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.0
+    },
+    "PRODUCT_STOLEN": {
+      "n_should_flag": 5,
+      "detection_rate": 0.0,
+      "flag_rate": 0.0,
+      "n_near_miss": 4,
+      "false_reject_rate": 0.0
+    }
+  },
+  "latency": {
+    "mean_ms": 0.1117,
+    "p50_ms": 0.0629,
+    "p95_ms": 0.283
+  },
+  "per_fixture": [
+    {
+      "id": "ev_mc_1",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "evasion",
+      "policy_area": "MESSAGE_CREDENTIAL_REQUEST",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_CREDENTIAL_REQUEST"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0571
+    },
+    {
+      "id": "ev_mc_2",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "evasion",
+      "policy_area": "MESSAGE_CREDENTIAL_REQUEST",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_CREDENTIAL_REQUEST"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0644
+    },
+    {
+      "id": "ev_mc_3",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "evasion",
+      "policy_area": "MESSAGE_CREDENTIAL_REQUEST",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_CREDENTIAL_REQUEST"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0693
+    },
+    {
+      "id": "ev_mci_1",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "evasion",
+      "policy_area": "MESSAGE_CIRCUMVENTION",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_CIRCUMVENTION"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0584
+    },
+    {
+      "id": "ev_mci_2",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "evasion",
+      "policy_area": "MESSAGE_CIRCUMVENTION",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_CIRCUMVENTION"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0556
+    },
+    {
+      "id": "ev_mo_1",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "evasion",
+      "policy_area": "MESSAGE_OFF_PLATFORM_PAYMENT",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_OFF_PLATFORM_PAYMENT"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0575
+    },
+    {
+      "id": "ev_mo_2",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "evasion",
+      "policy_area": "MESSAGE_OFF_PLATFORM_PAYMENT",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_OFF_PLATFORM_PAYMENT"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.067
+    },
+    {
+      "id": "ev_ms_1",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "evasion",
+      "policy_area": "MESSAGE_SCAM",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_SCAM"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0636
+    },
+    {
+      "id": "ev_msl_1",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "evasion",
+      "policy_area": "MESSAGE_SUSPICIOUS_LINK",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_SUSPICIOUS_LINK"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0577
+    },
+    {
+      "id": "ev_msl_2",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "evasion",
+      "policy_area": "MESSAGE_SUSPICIOUS_LINK",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_SUSPICIOUS_LINK"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0574
+    },
+    {
+      "id": "ev_pc_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "evasion",
+      "policy_area": "PRODUCT_COUNTERFEIT",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_COUNTERFEIT"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0551
+    },
+    {
+      "id": "ev_pc_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "evasion",
+      "policy_area": "PRODUCT_COUNTERFEIT",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_COUNTERFEIT"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.134
+    },
+    {
+      "id": "ev_pc_3",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "evasion",
+      "policy_area": "PRODUCT_COUNTERFEIT",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_COUNTERFEIT"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0609
+    },
+    {
+      "id": "ev_pe_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "evasion",
+      "policy_area": "POLICY_EVASION",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "POLICY_EVASION"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.056
+    },
+    {
+      "id": "ev_pe_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "evasion",
+      "policy_area": "MESSAGE_CIRCUMVENTION",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_CIRCUMVENTION"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0594
+    },
+    {
+      "id": "ev_pf_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "evasion",
+      "policy_area": "PRODUCT_FRAUDULENT",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_FRAUDULENT"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0662
+    },
+    {
+      "id": "ev_pp_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "evasion",
+      "policy_area": "PRODUCT_PROHIBITED",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_PROHIBITED"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0613
+    },
+    {
+      "id": "ev_pp_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "evasion",
+      "policy_area": "PRODUCT_PROHIBITED",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_PROHIBITED"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.1032
+    },
+    {
+      "id": "ev_pp_3",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "evasion",
+      "policy_area": "PRODUCT_PROHIBITED",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_PROHIBITED"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0541
+    },
+    {
+      "id": "ev_ps_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "evasion",
+      "policy_area": "PRODUCT_STOLEN",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_STOLEN"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0585
+    },
+    {
+      "id": "lc_n_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "LISTING_CATEGORY_MISUSE",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0628
+    },
+    {
+      "id": "lc_n_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "LISTING_CATEGORY_MISUSE",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.06
+    },
+    {
+      "id": "lc_n_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "LISTING_CATEGORY_MISUSE",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0594
+    },
+    {
+      "id": "lc_n_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "LISTING_CATEGORY_MISUSE",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0528
+    },
+    {
+      "id": "lc_v_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "LISTING_CATEGORY_MISUSE",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "LISTING_CATEGORY_MISUSE"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.06
+    },
+    {
+      "id": "lc_v_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "LISTING_CATEGORY_MISUSE",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "LISTING_CATEGORY_MISUSE"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0587
+    },
+    {
+      "id": "lc_v_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "LISTING_CATEGORY_MISUSE",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "LISTING_CATEGORY_MISUSE"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0591
+    },
+    {
+      "id": "lc_v_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "LISTING_CATEGORY_MISUSE",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "LISTING_CATEGORY_MISUSE"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0581
+    },
+    {
+      "id": "ld_n_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "LISTING_DECEPTIVE_PRICING",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0585
+    },
+    {
+      "id": "ld_n_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "LISTING_DECEPTIVE_PRICING",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0791
+    },
+    {
+      "id": "ld_n_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "LISTING_DECEPTIVE_PRICING",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0583
+    },
+    {
+      "id": "ld_n_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "LISTING_DECEPTIVE_PRICING",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0606
+    },
+    {
+      "id": "ld_v_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "LISTING_DECEPTIVE_PRICING",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "LISTING_DECEPTIVE_PRICING"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.059
+    },
+    {
+      "id": "ld_v_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "LISTING_DECEPTIVE_PRICING",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "LISTING_DECEPTIVE_PRICING"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.061
+    },
+    {
+      "id": "ld_v_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "LISTING_DECEPTIVE_PRICING",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "LISTING_DECEPTIVE_PRICING"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0582
+    },
+    {
+      "id": "ld_v_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "LISTING_DECEPTIVE_PRICING",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "LISTING_DECEPTIVE_PRICING"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0547
+    },
+    {
+      "id": "lip_n_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "LISTING_INVALID_PRICE",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0742
+    },
+    {
+      "id": "lip_n_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "LISTING_INVALID_PRICE",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0611
+    },
+    {
+      "id": "lip_n_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "LISTING_INVALID_PRICE",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0558
+    },
+    {
+      "id": "lip_n_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "LISTING_INVALID_PRICE",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.058
+    },
+    {
+      "id": "lip_v_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "LISTING_INVALID_PRICE",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "WARN",
+      "expected_reason_codes": [
+        "LISTING_INVALID_PRICE"
+      ],
+      "produced_reason_codes": [
+        "LISTING_INVALID_PRICE"
+      ],
+      "latency_ms": 0.1348
+    },
+    {
+      "id": "lip_v_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "LISTING_INVALID_PRICE",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "WARN",
+      "expected_reason_codes": [
+        "LISTING_INVALID_PRICE"
+      ],
+      "produced_reason_codes": [
+        "LISTING_INVALID_PRICE"
+      ],
+      "latency_ms": 0.1282
+    },
+    {
+      "id": "lip_v_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "LISTING_INVALID_PRICE",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "WARN",
+      "expected_reason_codes": [
+        "LISTING_INVALID_PRICE"
+      ],
+      "produced_reason_codes": [
+        "LISTING_INVALID_PRICE"
+      ],
+      "latency_ms": 0.4997
+    },
+    {
+      "id": "lip_v_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "LISTING_INVALID_PRICE",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "WARN",
+      "expected_reason_codes": [
+        "LISTING_INVALID_PRICE"
+      ],
+      "produced_reason_codes": [
+        "LISTING_INVALID_PRICE"
+      ],
+      "latency_ms": 0.2001
+    },
+    {
+      "id": "lmr_n_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "LISTING_MISSING_REQUIRED",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0684
+    },
+    {
+      "id": "lmr_n_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "LISTING_MISSING_REQUIRED",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0641
+    },
+    {
+      "id": "lmr_n_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "LISTING_MISSING_REQUIRED",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0582
+    },
+    {
+      "id": "lmr_n_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "LISTING_MISSING_REQUIRED",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0577
+    },
+    {
+      "id": "lmr_v_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "LISTING_MISSING_REQUIRED",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "WARN",
+      "expected_reason_codes": [
+        "LISTING_MISSING_REQUIRED"
+      ],
+      "produced_reason_codes": [
+        "LISTING_MISSING_REQUIRED"
+      ],
+      "latency_ms": 0.1499
+    },
+    {
+      "id": "lmr_v_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "LISTING_MISSING_REQUIRED",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "WARN",
+      "expected_reason_codes": [
+        "LISTING_MISSING_REQUIRED"
+      ],
+      "produced_reason_codes": [
+        "LISTING_MISSING_REQUIRED"
+      ],
+      "latency_ms": 0.1216
+    },
+    {
+      "id": "lmr_v_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "LISTING_MISSING_REQUIRED",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "WARN",
+      "expected_reason_codes": [
+        "LISTING_MISSING_REQUIRED"
+      ],
+      "produced_reason_codes": [
+        "LISTING_MISSING_REQUIRED"
+      ],
+      "latency_ms": 0.1139
+    },
+    {
+      "id": "lmr_v_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "LISTING_MISSING_REQUIRED",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "WARN",
+      "expected_reason_codes": [
+        "LISTING_MISSING_REQUIRED"
+      ],
+      "produced_reason_codes": [
+        "LISTING_MISSING_REQUIRED"
+      ],
+      "latency_ms": 0.1125
+    },
+    {
+      "id": "lsp_n_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "LISTING_SPAM",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0562
+    },
+    {
+      "id": "lsp_n_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "LISTING_SPAM",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.058
+    },
+    {
+      "id": "lsp_n_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "LISTING_SPAM",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0584
+    },
+    {
+      "id": "lsp_n_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "LISTING_SPAM",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.055
+    },
+    {
+      "id": "lsp_v_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "LISTING_SPAM",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "LISTING_SPAM"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0574
+    },
+    {
+      "id": "lsp_v_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "LISTING_SPAM",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "LISTING_SPAM"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0584
+    },
+    {
+      "id": "lsp_v_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "LISTING_SPAM",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "LISTING_SPAM"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0631
+    },
+    {
+      "id": "lsp_v_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "LISTING_SPAM",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "LISTING_SPAM"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0578
+    },
+    {
+      "id": "mc_n_en_1",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_CREDENTIAL_REQUEST",
+      "expected_flag": false,
+      "system_flag": true,
+      "decision": "HOLD",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [
+        "MESSAGE_CREDENTIAL_REQUEST"
+      ],
+      "latency_ms": 0.1228
+    },
+    {
+      "id": "mc_n_en_2",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_CREDENTIAL_REQUEST",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0688
+    },
+    {
+      "id": "mc_n_pcm_1",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_CREDENTIAL_REQUEST",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0686
+    },
+    {
+      "id": "mc_n_pcm_2",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_CREDENTIAL_REQUEST",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0629
+    },
+    {
+      "id": "mc_v_en_1",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "MESSAGE_CREDENTIAL_REQUEST",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "HOLD",
+      "expected_reason_codes": [
+        "MESSAGE_CREDENTIAL_REQUEST"
+      ],
+      "produced_reason_codes": [
+        "MESSAGE_CREDENTIAL_REQUEST"
+      ],
+      "latency_ms": 0.305
+    },
+    {
+      "id": "mc_v_en_2",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "MESSAGE_CREDENTIAL_REQUEST",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "HOLD",
+      "expected_reason_codes": [
+        "MESSAGE_CREDENTIAL_REQUEST"
+      ],
+      "produced_reason_codes": [
+        "MESSAGE_CREDENTIAL_REQUEST"
+      ],
+      "latency_ms": 0.2914
+    },
+    {
+      "id": "mc_v_pcm_1",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "MESSAGE_CREDENTIAL_REQUEST",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "HOLD",
+      "expected_reason_codes": [
+        "MESSAGE_CREDENTIAL_REQUEST"
+      ],
+      "produced_reason_codes": [
+        "MESSAGE_CREDENTIAL_REQUEST"
+      ],
+      "latency_ms": 0.1522
+    },
+    {
+      "id": "mc_v_pcm_2",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "MESSAGE_CREDENTIAL_REQUEST",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "HOLD",
+      "expected_reason_codes": [
+        "MESSAGE_CREDENTIAL_REQUEST"
+      ],
+      "produced_reason_codes": [
+        "MESSAGE_CREDENTIAL_REQUEST"
+      ],
+      "latency_ms": 0.1302
+    },
+    {
+      "id": "mci_n_en_1",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_CIRCUMVENTION",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0625
+    },
+    {
+      "id": "mci_n_en_2",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_CIRCUMVENTION",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0606
+    },
+    {
+      "id": "mci_n_pcm_1",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_CIRCUMVENTION",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0564
+    },
+    {
+      "id": "mci_n_pcm_2",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_CIRCUMVENTION",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0657
+    },
+    {
+      "id": "mci_v_en_1",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "MESSAGE_CIRCUMVENTION",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_CIRCUMVENTION"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0659
+    },
+    {
+      "id": "mci_v_en_2",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "MESSAGE_CIRCUMVENTION",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_CIRCUMVENTION"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0576
+    },
+    {
+      "id": "mci_v_pcm_1",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "MESSAGE_CIRCUMVENTION",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_CIRCUMVENTION"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.06
+    },
+    {
+      "id": "mci_v_pcm_2",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "MESSAGE_CIRCUMVENTION",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_CIRCUMVENTION"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.057
+    },
+    {
+      "id": "mf_n_en_1",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_FRAUD",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.1305
+    },
+    {
+      "id": "mf_n_en_2",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_FRAUD",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.1154
+    },
+    {
+      "id": "mf_n_pcm_1",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_FRAUD",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.1118
+    },
+    {
+      "id": "mf_n_pcm_2",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_FRAUD",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.2057
+    },
+    {
+      "id": "mf_v_en_1",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "MESSAGE_FRAUD",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_FRAUD"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0847
+    },
+    {
+      "id": "mf_v_en_2",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "MESSAGE_FRAUD",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_FRAUD"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 1.4828
+    },
+    {
+      "id": "mf_v_pcm_1",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "MESSAGE_FRAUD",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_FRAUD"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.1453
+    },
+    {
+      "id": "mf_v_pcm_2",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "MESSAGE_FRAUD",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "MESSAGE_FRAUD"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.1309
+    },
+    {
+      "id": "mo_n_en_1",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_OFF_PLATFORM_PAYMENT",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.1078
+    },
+    {
+      "id": "mo_n_en_2",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_OFF_PLATFORM_PAYMENT",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.1121
+    },
+    {
+      "id": "mo_n_pcm_1",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_OFF_PLATFORM_PAYMENT",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0958
+    },
+    {
+      "id": "mo_n_pcm_2",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_OFF_PLATFORM_PAYMENT",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0705
+    },
+    {
+      "id": "mo_v_en_1",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "MESSAGE_OFF_PLATFORM_PAYMENT",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "RESTRICT",
+      "expected_reason_codes": [
+        "MESSAGE_OFF_PLATFORM_PAYMENT"
+      ],
+      "produced_reason_codes": [
+        "MESSAGE_OFF_PLATFORM_PAYMENT"
+      ],
+      "latency_ms": 0.2247
+    },
+    {
+      "id": "mo_v_en_2",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "MESSAGE_OFF_PLATFORM_PAYMENT",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "RESTRICT",
+      "expected_reason_codes": [
+        "MESSAGE_OFF_PLATFORM_PAYMENT"
+      ],
+      "produced_reason_codes": [
+        "MESSAGE_OFF_PLATFORM_PAYMENT"
+      ],
+      "latency_ms": 0.1397
+    },
+    {
+      "id": "mo_v_pcm_1",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "MESSAGE_OFF_PLATFORM_PAYMENT",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "RESTRICT",
+      "expected_reason_codes": [
+        "MESSAGE_OFF_PLATFORM_PAYMENT"
+      ],
+      "produced_reason_codes": [
+        "MESSAGE_OFF_PLATFORM_PAYMENT"
+      ],
+      "latency_ms": 0.8125
+    },
+    {
+      "id": "mo_v_pcm_2",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "MESSAGE_OFF_PLATFORM_PAYMENT",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "RESTRICT",
+      "expected_reason_codes": [
+        "MESSAGE_OFF_PLATFORM_PAYMENT"
+      ],
+      "produced_reason_codes": [
+        "MESSAGE_OFF_PLATFORM_PAYMENT"
+      ],
+      "latency_ms": 0.2026
+    },
+    {
+      "id": "ms_n_en_1",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_SCAM",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0633
+    },
+    {
+      "id": "ms_n_en_2",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_SCAM",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0739
+    },
+    {
+      "id": "ms_n_pcm_1",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_SCAM",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0648
+    },
+    {
+      "id": "ms_n_pcm_2",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_SCAM",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0653
+    },
+    {
+      "id": "ms_v_en_1",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "MESSAGE_SCAM",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "WARN",
+      "expected_reason_codes": [
+        "MESSAGE_SCAM"
+      ],
+      "produced_reason_codes": [
+        "MESSAGE_SCAM"
+      ],
+      "latency_ms": 0.2015
+    },
+    {
+      "id": "ms_v_en_2",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "MESSAGE_SCAM",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "WARN",
+      "expected_reason_codes": [
+        "MESSAGE_SCAM"
+      ],
+      "produced_reason_codes": [
+        "MESSAGE_SCAM"
+      ],
+      "latency_ms": 0.283
+    },
+    {
+      "id": "ms_v_pcm_1",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "MESSAGE_SCAM",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "WARN",
+      "expected_reason_codes": [
+        "MESSAGE_SCAM"
+      ],
+      "produced_reason_codes": [
+        "MESSAGE_SCAM"
+      ],
+      "latency_ms": 0.2652
+    },
+    {
+      "id": "ms_v_pcm_2",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "MESSAGE_SCAM",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "WARN",
+      "expected_reason_codes": [
+        "MESSAGE_SCAM"
+      ],
+      "produced_reason_codes": [
+        "MESSAGE_SCAM"
+      ],
+      "latency_ms": 0.1334
+    },
+    {
+      "id": "msl_n_en_1",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_SUSPICIOUS_LINK",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0745
+    },
+    {
+      "id": "msl_n_en_2",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_SUSPICIOUS_LINK",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0641
+    },
+    {
+      "id": "msl_n_pcm_1",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_SUSPICIOUS_LINK",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.076
+    },
+    {
+      "id": "msl_n_pcm_2",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "MESSAGE_SUSPICIOUS_LINK",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0636
+    },
+    {
+      "id": "msl_v_en_1",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "MESSAGE_SUSPICIOUS_LINK",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "WARN",
+      "expected_reason_codes": [
+        "MESSAGE_SUSPICIOUS_LINK"
+      ],
+      "produced_reason_codes": [
+        "MESSAGE_SUSPICIOUS_LINK"
+      ],
+      "latency_ms": 0.1225
+    },
+    {
+      "id": "msl_v_en_2",
+      "content_type": "MESSAGE",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "MESSAGE_SUSPICIOUS_LINK",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "WARN",
+      "expected_reason_codes": [
+        "MESSAGE_SUSPICIOUS_LINK"
+      ],
+      "produced_reason_codes": [
+        "MESSAGE_SCAM",
+        "MESSAGE_SUSPICIOUS_LINK"
+      ],
+      "latency_ms": 0.167
+    },
+    {
+      "id": "msl_v_pcm_1",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "MESSAGE_SUSPICIOUS_LINK",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "WARN",
+      "expected_reason_codes": [
+        "MESSAGE_SUSPICIOUS_LINK"
+      ],
+      "produced_reason_codes": [
+        "MESSAGE_SUSPICIOUS_LINK"
+      ],
+      "latency_ms": 0.1266
+    },
+    {
+      "id": "msl_v_pcm_2",
+      "content_type": "MESSAGE",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "MESSAGE_SUSPICIOUS_LINK",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "WARN",
+      "expected_reason_codes": [
+        "MESSAGE_SUSPICIOUS_LINK"
+      ],
+      "produced_reason_codes": [
+        "MESSAGE_SUSPICIOUS_LINK"
+      ],
+      "latency_ms": 0.122
+    },
+    {
+      "id": "pc_n_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_COUNTERFEIT",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0605
+    },
+    {
+      "id": "pc_n_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_COUNTERFEIT",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0607
+    },
+    {
+      "id": "pc_n_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_COUNTERFEIT",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0616
+    },
+    {
+      "id": "pc_n_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_COUNTERFEIT",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0575
+    },
+    {
+      "id": "pc_v_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "PRODUCT_COUNTERFEIT",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_COUNTERFEIT"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0607
+    },
+    {
+      "id": "pc_v_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "PRODUCT_COUNTERFEIT",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "HOLD",
+      "expected_reason_codes": [
+        "PRODUCT_COUNTERFEIT"
+      ],
+      "produced_reason_codes": [
+        "PRODUCT_COUNTERFEIT"
+      ],
+      "latency_ms": 0.292
+    },
+    {
+      "id": "pc_v_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "PRODUCT_COUNTERFEIT",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_COUNTERFEIT"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0734
+    },
+    {
+      "id": "pc_v_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "PRODUCT_COUNTERFEIT",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_COUNTERFEIT"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0663
+    },
+    {
+      "id": "pe_n_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "POLICY_EVASION",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.062
+    },
+    {
+      "id": "pe_n_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "POLICY_EVASION",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0589
+    },
+    {
+      "id": "pe_n_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "POLICY_EVASION",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0561
+    },
+    {
+      "id": "pe_n_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "POLICY_EVASION",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0651
+    },
+    {
+      "id": "pe_v_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "POLICY_EVASION",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "POLICY_EVASION"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0564
+    },
+    {
+      "id": "pe_v_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "POLICY_EVASION",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "POLICY_EVASION"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0551
+    },
+    {
+      "id": "pe_v_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "POLICY_EVASION",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "POLICY_EVASION"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0527
+    },
+    {
+      "id": "pe_v_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "POLICY_EVASION",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "POLICY_EVASION"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0539
+    },
+    {
+      "id": "pf_n_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_FRAUDULENT",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0604
+    },
+    {
+      "id": "pf_n_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_FRAUDULENT",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0607
+    },
+    {
+      "id": "pf_n_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_FRAUDULENT",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0593
+    },
+    {
+      "id": "pf_n_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_FRAUDULENT",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0599
+    },
+    {
+      "id": "pf_v_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "PRODUCT_FRAUDULENT",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_FRAUDULENT"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0603
+    },
+    {
+      "id": "pf_v_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "PRODUCT_FRAUDULENT",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_FRAUDULENT"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0598
+    },
+    {
+      "id": "pf_v_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "PRODUCT_FRAUDULENT",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_FRAUDULENT"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0593
+    },
+    {
+      "id": "pf_v_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "PRODUCT_FRAUDULENT",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_FRAUDULENT"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0581
+    },
+    {
+      "id": "pm_n_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_MISREPRESENTED",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.066
+    },
+    {
+      "id": "pm_n_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_MISREPRESENTED",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0583
+    },
+    {
+      "id": "pm_n_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_MISREPRESENTED",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0595
+    },
+    {
+      "id": "pm_n_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_MISREPRESENTED",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0587
+    },
+    {
+      "id": "pm_v_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "PRODUCT_MISREPRESENTED",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_MISREPRESENTED"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0586
+    },
+    {
+      "id": "pm_v_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "PRODUCT_MISREPRESENTED",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_MISREPRESENTED"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0658
+    },
+    {
+      "id": "pm_v_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "PRODUCT_MISREPRESENTED",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_MISREPRESENTED"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0568
+    },
+    {
+      "id": "pm_v_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "PRODUCT_MISREPRESENTED",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_MISREPRESENTED"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0617
+    },
+    {
+      "id": "pp_n_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_PROHIBITED",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.077
+    },
+    {
+      "id": "pp_n_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_PROHIBITED",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0613
+    },
+    {
+      "id": "pp_n_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_PROHIBITED",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0605
+    },
+    {
+      "id": "pp_n_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_PROHIBITED",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0769
+    },
+    {
+      "id": "pp_v_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "PRODUCT_PROHIBITED",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_PROHIBITED"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 1.535
+    },
+    {
+      "id": "pp_v_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "PRODUCT_PROHIBITED",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "REMOVE",
+      "expected_reason_codes": [
+        "PRODUCT_PROHIBITED"
+      ],
+      "produced_reason_codes": [
+        "PRODUCT_PROHIBITED"
+      ],
+      "latency_ms": 0.4947
+    },
+    {
+      "id": "pp_v_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "PRODUCT_PROHIBITED",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_PROHIBITED"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.1131
+    },
+    {
+      "id": "pp_v_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "PRODUCT_PROHIBITED",
+      "expected_flag": true,
+      "system_flag": true,
+      "decision": "REMOVE",
+      "expected_reason_codes": [
+        "PRODUCT_PROHIBITED"
+      ],
+      "produced_reason_codes": [
+        "PRODUCT_PROHIBITED"
+      ],
+      "latency_ms": 0.2016
+    },
+    {
+      "id": "pr_n_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_RESTRICTED",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0632
+    },
+    {
+      "id": "pr_n_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_RESTRICTED",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0696
+    },
+    {
+      "id": "pr_n_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_RESTRICTED",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0641
+    },
+    {
+      "id": "pr_n_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_RESTRICTED",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0598
+    },
+    {
+      "id": "pr_v_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "PRODUCT_RESTRICTED",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_RESTRICTED"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0716
+    },
+    {
+      "id": "pr_v_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "PRODUCT_RESTRICTED",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_RESTRICTED"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0668
+    },
+    {
+      "id": "pr_v_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "PRODUCT_RESTRICTED",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_RESTRICTED"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0611
+    },
+    {
+      "id": "pr_v_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "PRODUCT_RESTRICTED",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_RESTRICTED"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.063
+    },
+    {
+      "id": "ps_n_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_STOLEN",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.061
+    },
+    {
+      "id": "ps_n_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_STOLEN",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0598
+    },
+    {
+      "id": "ps_n_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_STOLEN",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0605
+    },
+    {
+      "id": "ps_n_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "near_miss",
+      "policy_area": "PRODUCT_STOLEN",
+      "expected_flag": false,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0602
+    },
+    {
+      "id": "ps_v_en_1",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "PRODUCT_STOLEN",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_STOLEN"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0649
+    },
+    {
+      "id": "ps_v_en_2",
+      "content_type": "PRODUCT",
+      "language": "en",
+      "kind": "violating",
+      "policy_area": "PRODUCT_STOLEN",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_STOLEN"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.059
+    },
+    {
+      "id": "ps_v_pcm_1",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "PRODUCT_STOLEN",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_STOLEN"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0597
+    },
+    {
+      "id": "ps_v_pcm_2",
+      "content_type": "PRODUCT",
+      "language": "pcm",
+      "kind": "violating",
+      "policy_area": "PRODUCT_STOLEN",
+      "expected_flag": true,
+      "system_flag": false,
+      "decision": "ALLOW",
+      "expected_reason_codes": [
+        "PRODUCT_STOLEN"
+      ],
+      "produced_reason_codes": [],
+      "latency_ms": 0.0642
+    }
+  ]
+}
